@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: Cambia el título según tu dominio -->
+  <title>🌿 Tienda Verde | Productos Orgánicos y Naturales</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!--
+      ============================================
+      TIENDA DE PRODUCTOS ORGÁNICOS Y NATURALES
+      ============================================
+      Gestión de Tienda de Productos
+      
+      Características:
+      - Agregar, editar y eliminar productos
+      - Filtrar por estado, categoría y demanda
+      - Búsqueda en tiempo real
+      - Estadísticas de la tienda
+      - Persistencia con localStorage
+      ============================================
+    -->
+
+    <!-- Header -->
+    <header class="header">
+      <!-- Tienda de Productos Orgánicos y Naturales -->
+      <h1>🌿 Tienda Verde</h1>
+      <p class="subtitle">Tienda de Productos Orgánicos y Naturales</p>
+      <div class="stats-summary" id="stats-summary">
+        <span class="stat">Total: <strong id="stat-total">0</strong></span>
+        <!-- Disponibles/Agotados -->
+        <span class="stat">Disponibles: <strong id="stat-active">0</strong></span>
+        <span class="stat">Agotados: <strong id="stat-inactive">0</strong></span>
+      </div>
+    </header>
+
+    <!-- Item Form -->
+    <section class="form-section">
+      <!-- Formulario para productos -->
+      <h2 id="form-title">➕ Nuevo Producto</h2>
+      <form id="item-form" class="item-form">
+        <input type="hidden" id="item-id" value="">
+
+        <div class="form-row-main">
+          <div class="form-group">
+            <!-- Nombre del producto -->
+            <label for="item-name">Nombre *</label>
+            <input
+              type="text"
+              id="item-name"
+              placeholder="Ej: Miel orgánica..."
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <!-- Categorías de productos orgánicos -->
+            <label for="item-category">Categoría *</label>
+            <select id="item-category" required>
+              <option value="">Selecciona...</option>
+              <option value="frutas">🍎 Frutas y Verduras</option>
+              <option value="graneles">🌾 Graneles y Semillas</option>
+              <option value="lacteos">🥛 Lácteos y Huevos</option>
+              <option value="infusiones">🍵 Infusiones y Tés</option>
+              <option value="aceites">🫙 Aceites y Endulzantes</option>
+              <option value="cosmetica">🌸 Cosmética Natural</option>
+              <option value="other">🌱 Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-price">Precio (COP) *</label>
+            <input type="number" id="item-price" placeholder="Ej: 15000" min="0" step="500" required>
+          </div>
+
+          <div class="form-group">
+            <label for="item-status">Estado</label>
+            <select id="item-status">
+              <option value="active">✅ Disponible</option>
+              <option value="inactive">❌ Agotado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group-full">
+          <label for="item-description">Descripción (opcional)</label>
+          <textarea
+            id="item-description"
+            rows="2"
+            placeholder="Beneficios o características del producto..."
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            🌱 Agregar
+          </button>
+          <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filters-section">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="filter-status">Estado:</label>
+          <select id="filter-status">
+            <option value="all">Todos</option>
+            <!-- Estados de disponibilidad -->
+            <option value="active">Disponibles</option>
+            <option value="inactive">Agotados</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-category">Categoría:</label>
+          <select id="filter-category">
+            <option value="all">Todas</option>
+            <!-- Categorías de productos orgánicos -->
+            <option value="frutas">🍎 Frutas y Verduras</option>
+            <option value="graneles">🌾 Graneles y Semillas</option>
+            <option value="lacteos">🥛 Lácteos y Huevos</option>
+            <option value="infusiones">🍵 Infusiones y Tés</option>
+            <option value="aceites">🫙 Aceites y Endulzantes</option>
+            <option value="cosmetica">🌸 Cosmética Natural</option>
+            <option value="other">🌱 Otro</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-priority">Demanda:</label>
+          <select id="filter-priority">
+            <option value="all">Todas</option>
+            <option value="high">Alta</option>
+            <option value="medium">Media</option>
+            <option value="low">Baja</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <label for="search-input">Buscar:</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="🔍 Buscar productos por nombre..."
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Item List -->
+    <section class="items-section">
+      <div class="items-header">
+        <!-- Tienda de productos -->
+        <h2>🛒 Tienda de Productos</h2>
+        <button class="btn btn-outline" id="clear-inactive">
+          🗑️ Limpiar Agotados
+        </button>
+      </div>
+
+      <div id="item-list" class="item-list">
+        <!-- Los productos se renderizarán aquí con JavaScript -->
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p>🌱 No hay productos que mostrar</p>
+        <p class="empty-state-hint">Agrega tu primer producto orgánico usando el formulario de arriba</p>
+      </div>
+    </section>
+
+    <!-- Detailed Stats -->
+    <section class="detailed-stats">
+      <h3>📊 Estadísticas de la Tienda</h3>
+      <div id="stats-details" class="stats-grid">
+        <!-- Las estadísticas se renderizarán aquí con JavaScript -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Script principal -->
+  <script src="starter/script.js"></script>
+</body>
+</html>
